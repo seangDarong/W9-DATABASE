@@ -2,21 +2,24 @@
 
 class SongDto {
   static const String idKey = 'id';
-  static const String titleKey = 'name';
-  static const String artistKey = 'artists';
-  static const String durationKey = 'durationMs';   // in ms
+  static const String titleKey = 'title';
+  static const String artistKey = 'artistId';
+  static const String durationKey = 'duration'; 
+  static const String imageUrlKey = 'imageUrl';   // in ms
 
-  static Song fromJson(Map<String, dynamic> json) {
-    assert(json[idKey] is String);
+  static Song fromJson(String id,Map<String, dynamic> json) {
+    // assert(json[idKey] is String);
     assert(json[titleKey] is String);
     assert(json[artistKey] is String);
-    assert(json[durationKey] is int);
+    assert(json[durationKey] is num);
+    assert(json[imageUrlKey] is String);
 
     return Song(
-      id: json[idKey],
+      id: id,
       title: json[titleKey],
-      artist: json[artistKey],
-      duration: Duration(milliseconds: json[durationKey]),
+      artistId: json[artistKey],
+      duration: Duration(milliseconds: (json[durationKey] as num).toInt()),
+      imageUrl: Uri.parse(json[imageUrlKey])
     );
   }
 
@@ -25,8 +28,9 @@ class SongDto {
     return {
       idKey: song.id,
       titleKey: song.title,
-      artistKey: song.artist,
+      artistKey: song.artistId,
       durationKey: song.duration.inMilliseconds,
+      imageUrlKey: song.imageUrl.toString()
     };
   }
 }
